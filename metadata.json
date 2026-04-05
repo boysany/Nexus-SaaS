@@ -1,0 +1,5 @@
+{
+  "name": "Nexus SaaS Admin Dashboard",
+  "description": "A comprehensive multi-module SaaS admin dashboard for Project Management, CRM, HRM, Accounting, and more, featuring real-time analytics and role-based access.",
+  "requestFramePermissions": []
+}

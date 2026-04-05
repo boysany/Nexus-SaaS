@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "manager", "user"] },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "projects": {
+      "title": "Project",
+      "description": "Project management entity.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["planning", "active", "completed", "on-hold"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "budget": { "type": "number" },
+        "managerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status", "priority"]
+    },
+    "tasks": {
+      "title": "Task",
+      "description": "Task within a project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["todo", "in-progress", "review", "done"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "assignedTo": { "type": "string" },
+        "dueDate": { "type": "string", "format": "date" }
+      },
+      "required": ["projectId", "title", "status"]
+    },
+    "leads": {
+      "title": "CRM Lead",
+      "description": "Potential customer lead.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "company": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "lost"] },
+        "source": { "type": "string" },
+        "value": { "type": "number" }
+      },
+      "required": ["name", "status"]
+    },
+    "employees": {
+      "title": "HRM Employee",
+      "description": "Employee record.",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "department": { "type": "string" },
+        "designation": { "type": "string" },
+        "salary": { "type": "number" },
+        "joiningDate": { "type": "string", "format": "date" }
+      },
+      "required": ["firstName", "lastName", "email", "department"]
+    },
+    "invoices": {
+      "title": "Accounting Invoice",
+      "description": "Billing invoice.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string" },
+        "clientId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "sent", "paid", "overdue"] },
+        "dueDate": { "type": "string", "format": "date" },
+        "items": { "type": "array" }
+      },
+      "required": ["invoiceNumber", "amount", "status"]
+    },
+    "products": {
+      "title": "Sales Product",
+      "description": "Product in inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "price": { "type": "number" },
+        "stock": { "type": "integer" },
+        "category": { "type": "string" }
+      },
+      "required": ["name", "sku", "price", "stock"]
+    },
+    "pos_transactions": {
+      "title": "POS Transaction",
+      "description": "Point of sale transaction.",
+      "type": "object",
+      "properties": {
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "online"] },
+        "items": { "type": "array" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["total", "paymentMethod", "timestamp"]
+    },
+    "courses": {
+      "title": "LMS Course",
+      "description": "Learning management course.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "instructor": { "type": "string" },
+        "duration": { "type": "string" },
+        "studentsEnrolled": { "type": "integer" },
+        "category": { "type": "string" }
+      },
+      "required": ["title", "instructor"]
+    },
+    "vehicles": {
+      "title": "Fleet Vehicle",
+      "description": "Vehicle in fleet.",
+      "type": "object",
+      "properties": {
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "licensePlate": { "type": "string" },
+        "status": { "type": "string", "enum": ["available", "in-use", "maintenance"] },
+        "lastService": { "type": "string", "format": "date" }
+      },
+      "required": ["make", "model", "licensePlate"]
+    },
+    "inventory_items": {
+      "title": "CMMS Inventory Item",
+      "description": "Maintenance inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "location": { "type": "string" },
+        "minStock": { "type": "integer" }
+      },
+      "required": ["name", "quantity"]
+    },
+    "jobs": {
+      "title": "Recruitment Job",
+      "description": "Job posting.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "department": { "type": "string" },
+        "location": { "type": "string" },
+        "type": { "type": "string", "enum": ["full-time", "part-time", "contract"] },
+        "status": { "type": "string", "enum": ["open", "closed", "draft"] }
+      },
+      "required": ["title", "department", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "users", "description": "User profiles" },
+    "/projects/{projectId}": { "schema": "projects", "description": "Project management" },
+    "/tasks/{taskId}": { "schema": "tasks", "description": "Project tasks" },
+    "/leads/{leadId}": { "schema": "leads", "description": "CRM leads" },
+    "/employees/{employeeId}": { "schema": "employees", "description": "HRM employees" },
+    "/invoices/{invoiceId}": { "schema": "invoices", "description": "Accounting invoices" },
+    "/products/{productId}": { "schema": "products", "description": "Sales products" },
+    "/pos_transactions/{transactionId}": { "schema": "pos_transactions", "description": "POS transactions" },
+    "/courses/{courseId}": { "schema": "courses", "description": "LMS courses" },
+    "/vehicles/{vehicleId}": { "schema": "vehicles", "description": "Fleet vehicles" },
+    "/inventory_items/{itemId}": { "schema": "inventory_items", "description": "CMMS inventory" },
+    "/jobs/{jobId}": { "schema": "jobs", "description": "Recruitment jobs" }
+  }
+}
